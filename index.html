@@ -271,6 +271,80 @@ dialog.wide-dlg{width:min(860px,calc(100vw - 24px))}
 .foto-uitleg{font-size:12px;color:var(--zacht);margin:14px 0 0}
 @media (max-width:520px){.foto-wrap{flex-direction:column;align-items:stretch}.foto-voorbeeld{width:auto;height:172px}.dlg-foot .bulk-count{flex-basis:100%}}
 
+/* map opschonen: alle PDF's in een map langs, lege pagina's eruit */
+dialog.map-dlg{width:min(1280px,calc(100vw - 24px));max-width:none;height:calc(100dvh - 24px);max-height:none;overflow:hidden}
+dialog.map-dlg[open]{display:flex;flex-direction:column}
+.map-kop{display:flex;align-items:center;gap:10px;padding:14px 18px 12px;border-bottom:1px solid var(--lijn);flex:none}
+.map-kop-tekst{min-width:0;flex:1;line-height:1.3}
+.map-kop h2{font-size:17px;font-weight:650;letter-spacing:-.01em;margin:0}
+.map-sub{display:block;color:var(--zacht);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.map-start{flex:1;min-height:0;display:grid;place-items:center;padding:24px;text-align:center;background:var(--werkvlak)}
+.map-start-binnen{max-width:460px;background:var(--venster);border-radius:20px;padding:34px 28px 26px;box-shadow:var(--kaart-schaduw)}
+.map-start-binnen svg.i{width:46px;height:46px;color:var(--zacht);stroke-width:1.3;margin-bottom:10px}
+.map-start h3{font-size:19px;font-weight:700;margin:0 0 8px}
+.map-start p{color:var(--zacht);font-size:13px;margin:0 0 18px}
+.map-start .pill{height:40px;padding:0 20px;font-size:14px;border-radius:12px}
+.map-start .dlg-note{margin:14px 0 0}
+.map-werk{flex:1;min-height:0;display:grid;grid-template-columns:270px minmax(0,1fr)}
+.map-lijst{overflow:auto;background:var(--zijbalk);border-right:1px solid var(--lijn);padding:6px;scrollbar-width:thin}
+.m-rij{display:flex;align-items:center;gap:10px;width:100%;padding:7px 8px;border:0;border-radius:8px;background:transparent;text-align:left;color:var(--tekst)}
+.m-rij:hover{background:var(--bediening)}
+.m-rij .bname small{color:var(--zacht)}
+.m-rij.fout .bname small{color:var(--fout)}
+.m-rij[aria-current="true"]{background:var(--accent);color:var(--op-accent)}
+.m-rij[aria-current="true"] .bst:not(.ok):not(.err),.m-rij[aria-current="true"] .bname small{color:inherit;opacity:.8}
+.m-weg{flex:none;min-width:26px;height:20px;padding:0 7px;border-radius:10px;background:var(--fout-bg);color:var(--fout);font-size:11.5px;font-weight:650;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.m-rij[aria-current="true"] .m-weg{background:var(--venster)}
+.map-pagina{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--werkvlak)}
+.map-balk{display:flex;align-items:center;gap:8px;padding:9px 14px;background:var(--venster);border-bottom:1px solid var(--lijn);flex-wrap:wrap;flex:none}
+.map-naam{min-width:0;flex:1 1 180px;display:flex;flex-direction:column;line-height:1.3}
+.map-naam b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px;font-weight:650}
+.map-naam small{color:var(--zacht);font-size:12px;font-variant-numeric:tabular-nums}
+.map-knoppen{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.map-grid{--mw:140px;--mh:182px;flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(var(--mw) + 20px),1fr));gap:14px 6px;padding:20px;align-content:start;justify-items:center;scrollbar-width:thin;outline:none}
+.m-melding{grid-column:1/-1;padding:60px 20px;color:var(--zacht);text-align:center;font-size:13.5px}
+.m-tegel{display:flex;flex-direction:column;align-items:center;gap:6px}
+.m-wissel{width:var(--mw);height:var(--mh);display:grid;place-items:center;border:0;padding:0;background:transparent;border-radius:4px}
+.m-frame{position:relative;background:#fff;box-shadow:var(--pagina-schaduw);transition:opacity .12s}
+.m-frame canvas{display:block;width:100%;height:100%}
+.m-wissel:hover .m-frame{box-shadow:0 0 0 2px var(--accent),var(--pagina-schaduw)}
+/* kleuren op het papier staan vast: rood = deze pagina gaat eruit */
+.m-kruis{position:absolute;inset:0;display:none;place-items:center;outline:3px solid #C8102E;outline-offset:-1px}
+.m-kruis span{width:38px;height:38px;border-radius:50%;background:#C8102E;color:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.m-kruis svg.i{width:20px;height:20px;stroke-width:2.6}
+.m-tegel.weg .m-kruis{display:grid}
+.m-tegel.weg canvas{opacity:.3}
+.m-onder{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--zacht);height:22px}
+.m-num{font-variant-numeric:tabular-nums}
+.m-tegel.weg .m-num{color:var(--fout);font-weight:650;text-decoration:line-through}
+.m-label{font-size:10.5px;font-weight:650;padding:1px 7px;border-radius:9px;background:var(--bediening);color:var(--zacht)}
+.m-vergroot{width:24px;height:22px;border:0;border-radius:6px;background:transparent;color:var(--zacht);display:grid;place-items:center;padding:0}
+.m-vergroot:hover{background:var(--bediening-hover);color:var(--tekst)}
+.m-vergroot svg.i{width:15px;height:15px}
+.map-loep{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;background:var(--werkvlak)}
+.map-loep-vlak{flex:1;min-height:0;display:grid;place-items:center;padding:16px;overflow:hidden;position:relative}
+.map-loep-vlak canvas{display:block;box-shadow:var(--pagina-schaduw);background:#fff}
+.map-loep.weg .map-loep-vlak canvas{opacity:.45}
+.map-loep.weg .map-loep-vlak::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 4px #C8102E;pointer-events:none}
+.map-loep.weg #loepTekst{color:var(--fout);font-weight:600}
+.map-loep-balk{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;background:var(--venster);border-top:1px solid var(--lijn);flex-wrap:wrap;flex:none}
+.map-loep-balk .spacer{flex:1}
+#loepTekst{color:var(--zacht);font-variant-numeric:tabular-nums}
+.map-voet{border-top:1px solid var(--lijn);padding:12px 18px 14px;flex:none}
+.map-hint{font-size:12px;color:var(--zachter)}
+.empty-more + .empty-more{margin-top:6px}
+@media (max-width:900px){.map-werk{grid-template-columns:220px minmax(0,1fr)}.map-hint{display:none}}
+@media (max-width:640px){
+  dialog.map-dlg{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0}
+  .map-kop{padding:10px 12px}
+  .map-werk{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  .map-lijst{max-height:124px;border-right:0;border-bottom:1px solid var(--lijn)}
+  .map-balk{padding:8px 10px}
+  .map-grid{padding:12px 8px;gap:10px 4px}
+  .map-voet{padding:10px 12px 12px;gap:8px}
+  .map-voet .bulk-count{flex-basis:100%}
+}
+
 /* HUD, toast, busy, drop */
 .hud{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:10;display:flex;align-items:center;gap:12px;padding:6px 6px 6px 14px;border-radius:20px;
   background:var(--hud);color:var(--hud-tekst);box-shadow:0 6px 20px rgba(0,0,0,.25);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);max-width:calc(100% - 32px);font-size:12.5px}
@@ -401,6 +475,7 @@ dialog::backdrop{background:rgba(37,39,58,.4);-webkit-backdrop-filter:blur(6px);
     <div class="tb-right">
       <button class="tb-btn" id="undoBtn" title="Herstel (Ctrl Z)" aria-label="Herstel" disabled><svg class="i" viewBox="0 0 24 24"><path d="M9 14 4.5 9.5 9 5"/><path d="M4.5 9.5h9.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
       <button class="tb-btn" id="wmBtn" title="Watermerk, bijv. DRAFT (W)" aria-label="Watermerk" aria-pressed="false" disabled><svg class="i" viewBox="0 0 24 24"><rect x="4.5" y="3" width="15" height="18" rx="2"/><path d="M8 16.5 16 7.5" stroke-dasharray="2.2 2.2"/></svg></button>
+      <button class="tb-btn hide-narrow" id="mapBtn" title="Map opschonen: haal lege pagina's weg uit alle PDF's in een map (F)" aria-label="Map opschonen"><svg class="i" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h3.6l2 2h7.4a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="m9 13.5 2 2 4-4"/></svg></button>
       <div class="divider hide-narrow"></div>
       <button class="tb-btn txt" id="newBtn" title="Begin een nieuwe PDF en voeg daar bestanden aan toe"><svg class="i" viewBox="0 0 24 24"><path d="M13 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V9z"/><path d="M13 3.5V9h5.5"/><path d="M12 12v5M9.5 14.5h5"/></svg><span>Nieuw</span></button>
       <button class="tb-btn" id="openBtn" title="Open PDF of foto (Ctrl O)" aria-label="Open PDF of foto"><svg class="i" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h3.6l2 2h7.4a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg></button>
@@ -428,6 +503,7 @@ dialog::backdrop{background:rgba(37,39,58,.4);-webkit-backdrop-filter:blur(6px);
           <div class="empty-soorten" aria-label="Bestandssoorten"><span class="soort">PDF</span><span class="soort">JPG</span><span class="soort">PNG</span><span class="soort">WEBP</span><span class="soort">GIF</span><span class="soort">BMP</span></div>
           <div class="empty-actions"><button class="pill" id="emptyPrimary">Open bestand…</button><button class="btn2 lg" id="emptySecondary">Nieuwe PDF samenstellen</button></div>
           <div class="empty-more"><button class="link" id="emptyBulk">Watermerk op meerdere PDF's tegelijk…</button></div>
+          <div class="empty-more"><button class="link" id="emptyMap">Map opschonen: lege pagina's weghalen…</button></div>
           <div class="keys">Je bestanden blijven op deze computer.</div>
         </div>
       </div>
@@ -595,6 +671,59 @@ dialog::backdrop{background:rgba(37,39,58,.4);-webkit-backdrop-filter:blur(6px);
     <button class="pill" id="fotoMaak">Maak PDF</button>
   </div>
 </dialog>
+
+<dialog id="mapDlg" class="map-dlg" aria-labelledby="mapTitel">
+  <div class="map-kop">
+    <div class="map-kop-tekst"><h2 id="mapTitel">Map opschonen</h2><span class="map-sub" id="mapSub"></span></div>
+    <button class="btn2" id="mapKiesAnder" hidden>Andere map…</button>
+    <button class="btn2" id="mapSluit">Sluit</button>
+  </div>
+  <div class="map-start" id="mapStart">
+    <div class="map-start-binnen">
+      <svg class="i" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h3.6l2 2h7.4a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="m9 13.5 2 2 4-4"/></svg>
+      <h3 id="mapStartTitel">Kies een map met PDF's</h3>
+      <p id="mapStartTekst">Je ziet alle PDF's uit de map en hun pagina's. Lege pagina's worden herkend en staan alvast op "weg". Klik een pagina aan om hem weg te halen of terug te zetten. Bij Bewaar wordt de PDF in de map vervangen.</p>
+      <button class="pill" id="mapKies">Kies map…</button>
+      <p class="dlg-note">Je bestanden blijven op deze computer.</p>
+    </div>
+  </div>
+  <div class="map-werk" id="mapWerk" hidden>
+    <div class="map-lijst" id="mapLijst" aria-label="PDF's in de map"></div>
+    <section class="map-pagina">
+      <div class="map-balk">
+        <div class="map-naam"><b id="mapBestand"></b><small id="mapInfo"></small></div>
+        <div class="map-knoppen">
+          <div class="group">
+            <button class="tb-btn" id="mapKleiner" title="Kleinere pagina's" aria-label="Kleinere pagina's"><svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8M7.5 10.5h6"/></svg></button>
+            <button class="tb-btn" id="mapGroter" title="Grotere pagina's" aria-label="Grotere pagina's"><svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8M7.5 10.5h6M10.5 7.5v6"/></svg></button>
+          </div>
+          <button class="btn2 sm" id="mapLeeg">Haal lege weg</button>
+          <button class="btn2 sm" id="mapTerug">Zet alles terug</button>
+        </div>
+      </div>
+      <div class="map-grid" id="mapGrid" aria-label="Pagina's"></div>
+      <div class="map-loep" id="mapLoep" hidden>
+        <div class="map-loep-vlak" id="loepVlak"></div>
+        <div class="map-loep-balk">
+          <button class="btn2" id="loepVorige" aria-label="Vorige pagina" title="Vorige pagina (←)">‹</button>
+          <span id="loepTekst"></span>
+          <button class="btn2" id="loepVolgende" aria-label="Volgende pagina" title="Volgende pagina (→)">›</button>
+          <span class="spacer"></span>
+          <button class="pill" id="loepWissel" title="Spatie">Haal weg</button>
+          <button class="btn2" id="loepSluit" title="Esc">Sluit</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="dlg-foot map-voet" id="mapVoet" hidden>
+    <span class="bulk-count" id="mapTelling"></span>
+    <span class="spacer"></span>
+    <span class="map-hint">Klik = weg / terug · Enter = vergroot · Ctrl S = bewaar</span>
+    <button class="btn2" id="mapAlles" hidden></button>
+    <button class="pill" id="mapBewaar">Bewaar en volgende</button>
+  </div>
+</dialog>
+<input type="file" id="mapInput" webkitdirectory multiple hidden>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="busy" id="busy" hidden><div><span class="spinner"></span><span id="busyText"></span></div></div>
@@ -2661,6 +2790,458 @@ function makeZip(files){
   return new Blob([...parts, ...central, new Uint8Array(end.buffer)]);
 }
 
+/* ---------- map opschonen: pagina's weghalen uit alle PDF's in een map ----------
+   Kies een map; elke PDF wordt bekeken en lege pagina's staan alvast op "weg". Bij Bewaar worden
+   alleen die pagina's uit het originele bestand gehaald (pruneRemoved, net als gewoon bewaren, dus
+   bladwijzers, formulieren en metadata blijven) en wordt het bestand in de map vervangen. */
+const mapDlg = $('#mapDlg'), mapGrid = $('#mapGrid');
+const MAP_MATEN = [[96, 124], [140, 182], [200, 260], [280, 364]];
+const ops = { mapNaam: '', items: [], huidig: null, doc: null, maten: [], tegels: [], grootte: 1, bezig: false, laadNr: 0, toonNr: 0, loep: null };
+const naamVolgorde = new Intl.Collator('nl', { numeric: true, sensitivity: 'base' }).compare;
+const kanMapKiezen = 'showDirectoryPicker' in window;
+const ICON_X = '<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+const ICON_LOEP = '<svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg>';
+const ICON_PDF = '<svg class="i" viewBox="0 0 24 24"><path d="M13 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V9z"/><path d="M13 3.5V9h5.5"/></svg>';
+let opsUid = 0;
+const openstaand = () => ops.items.filter(it => it.weg.size > 0);
+const pdfWoord = n => n === 1 ? '1 PDF' : `${n} PDF's`;
+
+function openOpschonen(){
+  closePending(); hideMenu();
+  if (!mapDlg.open) mapDlg.showModal();
+  mapDlg.appendChild($('#toast'));   // anders valt de melding achter het venster
+  opsRender();
+  if (ops.huidig) rijen.get(ops.huidig.id)?.focus({ preventScroll: true }); else $('#mapKies').focus();
+}
+mapDlg.addEventListener('close', () => { sluitLoep(); document.body.appendChild($('#toast')); });
+// Esc sluit eerst de vergroting, daarna het venster. Er gaat niets verloren: alles blijft staan tot je een andere map kiest.
+mapDlg.addEventListener('cancel', e => { e.preventDefault(); if (ops.loep) sluitLoep(); else if (!ops.bezig) mapDlg.close(); });
+
+async function kiesMap(){
+  if (ops.bezig) return;
+  const open = openstaand().length;
+  if (open && !confirm(`${open === 1 ? 'Er is nog 1 PDF' : `Er zijn nog ${open} PDF's`} met pagina's op "weg" die nog niet zijn bewaard. Toch een andere map kiezen?`)) return;
+  if (!kanMapKiezen) { $('#mapInput').click(); return; }
+  let dir;
+  try { dir = await window.showDirectoryPicker({ id: 'preview-map', mode: 'readwrite' }); }
+  catch (err) { if (err && err.name === 'AbortError') return; console.error(err); toast('Deze map kan niet worden geopend.'); return; }
+  const lijst = [];
+  try { for await (const h of dir.values()) if (h.kind === 'file' && /\.pdf$/i.test(h.name)) lijst.push({ naam: h.name, handle: h }); }
+  catch (err) { console.error(err); toast('Deze map kan niet worden gelezen.'); return; }
+  laadMap(dir.name, lijst);
+}
+// zonder showDirectoryPicker (bijv. Firefox): map kiezen via het bestandsvenster, bewaren wordt een download
+$('#mapInput').addEventListener('change', e => {
+  const alle = [...(e.target.files || [])];
+  const naam = (alle[0]?.webkitRelativePath || '').split('/')[0] || 'Map';
+  const lijst = alle.filter(f => /\.pdf$/i.test(f.name) && (f.webkitRelativePath || '').split('/').length <= 2).map(f => ({ naam: f.name, file: f }));
+  e.target.value = '';
+  if (alle.length) laadMap(naam, lijst);
+});
+
+function laadMap(naam, lijst){
+  sluitLoep(); ruimDocOp();
+  ops.laadNr++;
+  ops.mapNaam = naam;
+  ops.items = lijst.sort((a, b) => naamVolgorde(a.naam, b.naam)).map(x => ({ id: ++opsUid, ...x, status: 'wacht', aantal: 0, gescand: 0, leeg: new Set(), weg: new Set(), weggehaald: 0, scan: null }));
+  ops.huidig = null;
+  opsRender();
+  if (!ops.items.length) return;
+  toonItem(ops.items[0]);
+  scanAlles(ops.laadNr);
+}
+async function scanAlles(nr){ for (const it of ops.items) { if (nr !== ops.laadNr) return; await scanItem(it); } }
+// Alle PDF's delen één pdf.js-werker. Wordt er een gesloten terwijl een andere opengaat, dan weigert
+// pdf.js die tweede; daarom wacht openen altijd tot het sluiten klaar is.
+let pdfOpruimen = Promise.resolve();
+function sluitPdf(doc){ if (!doc) return; const p = doc.destroy().catch(() => {}); pdfOpruimen = pdfOpruimen.then(() => p); }
+async function openPdf(bytes){
+  for (;;) { const p = pdfOpruimen; await p; if (p === pdfOpruimen) break; }
+  return pdfjsLib.getDocument({ data: bytes, isEvalSupported: false, useSystemFonts: true }).promise;
+}
+async function leesBestand(it){
+  const f = it.handle ? await it.handle.getFile() : it.file;
+  it.grootte = f.size;
+  return { bytes: new Uint8Array(await f.arrayBuffer()), op: f.lastModified };
+}
+
+// Een pagina telt als leeg als er (bijna) niets op staat dat duidelijk donkerder is dan het papier.
+// Bij scans is het papier vaak lichtgrijs; de rand (schaduw, perforatiegaten, paginanummer) telt niet mee.
+async function isLeeg(pg){
+  const v = pg.getViewport({ scale: 1 }), vp = pg.getViewport({ scale: 240 / Math.max(v.width, v.height) });
+  const c = document.createElement('canvas'), W = c.width = Math.ceil(vp.width), H = c.height = Math.ceil(vp.height);
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+  await pg.render({ canvasContext: ctx, viewport: vp }).promise;
+  const mx = Math.round(W * 0.08), my = Math.round(H * 0.08);
+  const d = ctx.getImageData(mx, my, W - 2 * mx, H - 2 * my).data, n = d.length / 4;
+  const lum = new Uint8Array(n), hist = new Uint32Array(256);
+  for (let i = 0, j = 0; j < n; i += 4, j++) { const l = (d[i] * 77 + d[i + 1] * 150 + d[i + 2] * 29) >> 8; lum[j] = l; hist[l]++; }
+  let papier = 255; for (let l = 0; l < 256; l++) if (hist[l] > hist[papier]) papier = l;
+  if (papier < 140) return false;              // donkere pagina (foto, gekleurd vlak): niet leeg
+  const grens = papier - 60;
+  let inkt = 0; for (let j = 0; j < n; j++) if (lum[j] < grens) inkt++;
+  return inkt / n < 0.0003;              // ±8 pixels: een los woord als "Bijlage A" telt al als inhoud
+}
+function scanItem(it){
+  if (!it.scan) it.scan = (async () => {
+    it.status = 'bezig'; it.gescand = 0; rijBijwerken(it);
+    let pdf;
+    try {
+      const { bytes, op } = await leesBestand(it); it.op = op;
+      pdf = await openPdf(bytes);
+      it.aantal = pdf.numPages;
+      const leeg = new Set();
+      for (let i = 0; i < pdf.numPages; i++) {
+        const pg = await pdf.getPage(i + 1);
+        try { if (await isLeeg(pg)) leeg.add(i); } catch (e) { console.warn(e); }
+        pg.cleanup(); it.gescand = i + 1;
+        if (i % 3 === 2) { rijBijwerken(it); if (ops.huidig === it && !ops.doc) gridMelding(`Pagina's bekijken… ${it.gescand} van ${it.aantal}`); }
+      }
+      it.leeg = leeg; it.weg = new Set(leeg); it.status = 'klaar';
+    } catch (err) {
+      console.error(err); it.status = 'fout';
+      it.fout = err && err.name === 'PasswordException' ? 'Beveiligd met een wachtwoord' : 'Kan niet worden gelezen';
+    } finally { sluitPdf(pdf); }
+    rijBijwerken(it); opsTellingen();
+    if (ops.huidig === it) balkRender();
+  })();
+  return it.scan;
+}
+
+/* lijst met PDF's */
+const rijen = new Map();
+function opsRender(){
+  const heeft = ops.items.length > 0;
+  $('#mapStart').hidden = heeft; $('#mapWerk').hidden = !heeft; $('#mapVoet').hidden = !heeft;
+  $('#mapKiesAnder').hidden = !heeft;
+  $('#mapSub').textContent = heeft ? `Map “${ops.mapNaam}” · ${pdfWoord(ops.items.length)}` : "Haal lege en overbodige pagina's weg uit alle PDF's in een map";
+  $('#mapStartTitel').textContent = ops.mapNaam && !heeft ? `Geen PDF's in “${ops.mapNaam}”` : "Kies een map met PDF's";
+  $('#mapKies').textContent = ops.mapNaam && !heeft ? 'Kies een andere map…' : 'Kies map…';
+  rijen.clear();
+  $('#mapLijst').replaceChildren(...ops.items.map(it => {
+    const b = document.createElement('button'); b.className = 'm-rij'; b.title = it.naam;
+    b.onclick = () => { if (ops.huidig !== it) toonItem(it); };
+    rijen.set(it.id, b); rijBijwerken(it); return b;
+  }));
+  balkRender(); opsTellingen();
+}
+function rijBijwerken(it){
+  const b = rijen.get(it.id); if (!b) return;
+  const st = it.status, bewaard = it.weggehaald > 0 && !it.weg.size;
+  const icoon = st === 'fout' ? '<span class="bst err">!</span>'
+    : st === 'bezig' || it.opslaan ? '<span class="bst"><span class="spinner"></span></span>'
+    : bewaard ? `<span class="bst ok">${ICON_OK}</span>` : `<span class="bst">${ICON_PDF}</span>`;
+  b.innerHTML = `${icoon}<span class="bname"><span></span><small></small></span>${it.weg.size ? `<span class="m-weg" title="Aantal pagina's dat wordt weggehaald">−${it.weg.size}</span>` : ''}`;
+  b.querySelector('.bname span').textContent = it.naam.replace(/\.pdf$/i, '');
+  b.querySelector('.bname small').textContent = st === 'fout' ? it.fout
+    : st === 'wacht' ? 'Wacht…'
+    : st === 'bezig' ? (it.aantal ? `Bekijken… ${it.gescand} van ${it.aantal}` : 'Openen…')
+    : it.opslaan ? 'Bewaren…'
+    : bewaard ? `Bewaard · ${plural(it.weggehaald)} weggehaald`
+    : `${plural(it.aantal)}${it.leeg.size ? ` · ${it.leeg.size} leeg` : ''}`;
+  b.classList.toggle('fout', st === 'fout');
+  b.setAttribute('aria-current', String(ops.huidig === it));
+}
+function opsTellingen(tekst){
+  const items = ops.items, n = items.length; if (!n) return;
+  const bekeken = items.filter(it => it.status === 'klaar' || it.status === 'fout').length;
+  const open = openstaand(), pag = open.reduce((s, it) => s + it.weg.size, 0);
+  const bewaard = items.filter(it => it.weggehaald > 0 && !it.weg.size).length;
+  $('#mapTelling').textContent = tekst || [
+    bekeken < n ? `${bekeken} van ${n} bekeken` : `${pdfWoord(n)} bekeken`,
+    bewaard ? `${bewaard} bewaard` : '',
+    open.length ? `nog ${plural(pag)} weg te halen in ${pdfWoord(open.length)}` : ''
+  ].filter(Boolean).join(' · ');
+  const alle = open.filter(it => it.status === 'klaar');
+  const ma = $('#mapAlles');
+  ma.hidden = !(alle.length > 1 || (alle.length === 1 && alle[0] !== ops.huidig));
+  ma.textContent = `Bewaar alles (${pdfWoord(alle.length)})`;
+  ma.title = `Haalt in ${alle.length === 1 ? 'deze PDF' : `deze ${alle.length} PDF's`} de pagina's op "weg" weg en vervangt de bestanden in de map`;
+  ma.disabled = ops.bezig;
+}
+const volgendItem = it => { const i = ops.items.indexOf(it); return ops.items.slice(i + 1).find(x => x.status !== 'fout') || null; };
+function balkRender(){
+  const it = ops.huidig, klaar = !!(it && it.status === 'klaar');
+  $('#mapBestand').textContent = it ? it.naam.replace(/\.pdf$/i, '') : '';
+  const w = it ? it.weg.size : 0;
+  $('#mapInfo').textContent = !it ? '' : it.status === 'fout' ? it.fout : !klaar ? 'Bekijken…'
+    : `${plural(it.aantal)} · ${w ? `${w} ${w === 1 ? 'wordt' : 'worden'} weggehaald` : 'er wordt niets weggehaald'}`;
+  const leegOpen = klaar && [...it.leeg].some(i => !it.weg.has(i));
+  $('#mapLeeg').disabled = !leegOpen || ops.bezig;
+  $('#mapLeeg').textContent = klaar && it.leeg.size ? `Haal lege weg (${it.leeg.size})` : 'Haal lege weg';
+  $('#mapTerug').disabled = !klaar || !w || ops.bezig;
+  $('#mapKleiner').disabled = ops.grootte === 0; $('#mapGroter').disabled = ops.grootte === MAP_MATEN.length - 1;
+  const volg = it && volgendItem(it), bw = $('#mapBewaar');
+  bw.textContent = ops.bezig ? 'Bezig…' : klaar && w ? (volg ? 'Bewaar en volgende' : 'Bewaar') : volg ? 'Volgende' : 'Bewaar';
+  bw.title = klaar && w ? `Haal ${plural(w)} weg en vervang het bestand in de map (Ctrl S)` : volg ? 'Naar de volgende PDF (Ctrl S)' : '';
+  bw.disabled = ops.bezig || !it || !((klaar && w) || volg);
+}
+
+/* pagina's van de gekozen PDF */
+function ruimDocOp(){
+  tegelIO.disconnect(); ops.tegels = []; ops.maten = [];
+  sluitPdf(ops.doc); ops.doc = null;
+}
+function gridMelding(t){ const d = document.createElement('div'); d.className = 'm-melding'; d.textContent = t; mapGrid.replaceChildren(d); }
+async function toonItem(it){
+  if (!it) return;
+  sluitLoep();
+  const nr = ++ops.toonNr, vorig = ops.huidig;
+  ops.huidig = it; ruimDocOp();
+  if (vorig) rijBijwerken(vorig);
+  rijBijwerken(it); rijen.get(it.id)?.scrollIntoView({ block: 'nearest' });
+  balkRender(); opsTellingen();
+  gridMelding("Pagina's bekijken…");
+  await scanItem(it);
+  if (nr !== ops.toonNr) return;
+  if (it.status === 'fout') { gridMelding(`${it.fout}. Deze PDF wordt overgeslagen.`); balkRender(); return; }
+  let doc;
+  try {
+    const { bytes } = await leesBestand(it);
+    doc = await openPdf(bytes);
+    const maten = [];
+    for (let i = 0; i < doc.numPages; i++) { const v = (await doc.getPage(i + 1)).getViewport({ scale: 1 }); maten.push([v.width, v.height]); }
+    if (nr !== ops.toonNr) { sluitPdf(doc); return; }
+    ops.doc = doc; ops.maten = maten;
+  } catch (err) {
+    console.error(err); sluitPdf(doc);
+    if (nr === ops.toonNr) gridMelding('Deze PDF kon niet worden geopend.');
+    return;
+  }
+  tegelsBouwen();
+  balkRender(); opsTellingen();
+}
+const tegelIO = new IntersectionObserver(entries => {
+  let nieuw = false;
+  for (const e of entries) { const t = ops.tegels[+e.target.dataset.i]; if (!t || t.el !== e.target) continue; t.zichtbaar = e.isIntersecting; if (t.zichtbaar && !t.getekend) nieuw = true; }
+  if (nieuw) tekenTegels();
+}, { root: mapGrid, rootMargin: '400px 0px' });
+function tegelsBouwen(focusI){
+  tegelIO.disconnect();
+  const [bw, bh] = MAP_MATEN[ops.grootte], it = ops.huidig;
+  mapGrid.style.setProperty('--mw', bw + 'px'); mapGrid.style.setProperty('--mh', bh + 'px');
+  ops.tegels = ops.maten.map(([w, h], i) => {
+    const s = Math.min(bw / w, bh / h), el = document.createElement('div');
+    el.className = 'm-tegel'; el.dataset.i = i;
+    el.innerHTML = `<button class="m-wissel"><span class="m-frame" style="width:${Math.round(w * s)}px;height:${Math.round(h * s)}px"><span class="m-kruis"><span>${ICON_X}</span></span></span></button>`
+      + `<div class="m-onder"><span class="m-num">${i + 1}</span>${it.leeg.has(i) ? '<span class="m-label">Leeg</span>' : ''}<button class="m-vergroot" title="Vergroot (Enter)" aria-label="Vergroot pagina ${i + 1}">${ICON_LOEP}</button></div>`;
+    const t = { el, i, frame: el.querySelector('.m-frame'), knop: el.querySelector('.m-wissel'), zichtbaar: false, getekend: false };
+    t.knop.onclick = () => wissel(i);
+    el.querySelector('.m-vergroot').onclick = () => openLoep(i);
+    return t;
+  });
+  mapGrid.replaceChildren(...ops.tegels.map(t => t.el));
+  ops.tegels.forEach(t => { tegelStaat(t); tegelIO.observe(t.el); });
+  if (focusI != null && ops.tegels[focusI]) { ops.tegels[focusI].knop.focus({ preventScroll: true }); ops.tegels[focusI].el.scrollIntoView({ block: 'nearest' }); }
+  else mapGrid.scrollTop = 0;
+}
+function tegelStaat(t){
+  const weg = ops.huidig.weg.has(t.i);
+  t.el.classList.toggle('weg', weg);
+  t.knop.setAttribute('aria-pressed', String(weg));
+  t.knop.title = weg ? `Pagina ${t.i + 1} wordt weggehaald. Klik om terug te zetten.` : `Pagina ${t.i + 1}. Klik om weg te halen.`;
+  t.knop.setAttribute('aria-label', t.knop.title);
+}
+let tekenLoopt = false;
+async function tekenTegels(){
+  if (tekenLoopt) return; tekenLoopt = true;
+  try {
+    for (;;) {
+      const doc = ops.doc, t = ops.tegels.find(x => x.zichtbaar && !x.getekend);
+      if (!doc || !t) break;
+      t.getekend = true;
+      try {
+        const pg = await doc.getPage(t.i + 1), [w, h] = ops.maten[t.i], [bw, bh] = MAP_MATEN[ops.grootte];
+        const dpr = Math.min(window.devicePixelRatio || 1, 2), vp = pg.getViewport({ scale: Math.min(bw / w, bh / h) * dpr });
+        const c = document.createElement('canvas'); c.width = Math.ceil(vp.width); c.height = Math.ceil(vp.height);
+        await pg.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+        if (ops.doc !== doc || !t.el.isConnected) continue;
+        t.frame.querySelector('canvas')?.remove(); t.frame.prepend(c);
+      } catch (e) { if (ops.doc === doc) console.warn(e); }
+    }
+  } finally { tekenLoopt = false; }
+}
+function wissel(i, waarde){
+  const it = ops.huidig; if (!it || ops.bezig || it.status !== 'klaar') return;
+  const weg = waarde ?? !it.weg.has(i);
+  if (weg) it.weg.add(i); else it.weg.delete(i);
+  const t = ops.tegels[i]; if (t) tegelStaat(t);
+  rijBijwerken(it); balkRender(); opsTellingen();
+  if (ops.loep) loepStaat();
+}
+$('#mapLeeg').onclick = () => { const it = ops.huidig; if (!it) return; for (const i of it.leeg) wissel(i, true); };
+$('#mapTerug').onclick = () => { const it = ops.huidig; if (!it) return; for (const i of [...it.weg]) wissel(i, false); };
+function maatStap(d){
+  const n = clamp(ops.grootte + d, 0, MAP_MATEN.length - 1); if (n === ops.grootte) return;
+  ops.grootte = n;
+  const f = document.activeElement?.closest?.('.m-tegel');
+  if (ops.doc) tegelsBouwen(f ? +f.dataset.i : null);
+  balkRender();
+}
+$('#mapKleiner').onclick = () => maatStap(-1);
+$('#mapGroter').onclick = () => maatStap(1);
+
+/* vergroting van één pagina, om twijfelgevallen goed te bekijken */
+function openLoep(i){ if (!ops.doc) return; ops.loep = { i }; $('#mapLoep').hidden = false; loepTeken(); $('#loepWissel').focus(); }
+function sluitLoep(){
+  if (!ops.loep) return;
+  const i = ops.loep.i; ops.loep = null;
+  $('#mapLoep').hidden = true; $('#loepVlak').replaceChildren();
+  const t = ops.tegels[i]; if (t) { t.knop.focus({ preventScroll: true }); t.el.scrollIntoView({ block: 'nearest' }); }
+}
+function loepStaat(){
+  const L = ops.loep, it = ops.huidig; if (!L || !it) return;
+  const weg = it.weg.has(L.i);
+  $('#mapLoep').classList.toggle('weg', weg);
+  $('#loepTekst').textContent = `Pagina ${L.i + 1} van ${ops.maten.length}${it.leeg.has(L.i) ? ' · leeg' : ''}${weg ? ' · wordt weggehaald' : ''}`;
+  $('#loepWissel').textContent = weg ? 'Zet terug' : 'Haal weg';
+  $('#loepVorige').disabled = L.i === 0; $('#loepVolgende').disabled = L.i >= ops.maten.length - 1;
+}
+async function loepTeken(){
+  const L = ops.loep, doc = ops.doc; if (!L || !doc) return;
+  const i = L.i; loepStaat();
+  const vlak = $('#loepVlak'), [w, h] = ops.maten[i];
+  const s = Math.max(0.05, Math.min((vlak.clientWidth - 32) / w, (vlak.clientHeight - 32) / h)), dpr = Math.min(window.devicePixelRatio || 1, 2);
+  try {
+    const pg = await doc.getPage(i + 1), vp = pg.getViewport({ scale: s * dpr });
+    const c = document.createElement('canvas'); c.width = Math.ceil(vp.width); c.height = Math.ceil(vp.height);
+    c.style.width = Math.floor(w * s) + 'px'; c.style.height = Math.floor(h * s) + 'px';
+    await pg.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+    if (ops.loep !== L || L.i !== i || ops.doc !== doc) return;
+    vlak.replaceChildren(c);
+  } catch (e) { console.warn(e); }
+}
+function loepStap(d){
+  const L = ops.loep; if (!L) return;
+  const n = clamp(L.i + d, 0, ops.maten.length - 1); if (n === L.i) return;
+  L.i = n; loepTeken();
+}
+$('#loepVorige').onclick = () => loepStap(-1);
+$('#loepVolgende').onclick = () => loepStap(1);
+$('#loepWissel').onclick = () => { if (ops.loep) wissel(ops.loep.i); };
+$('#loepSluit').onclick = sluitLoep;
+$('#loepVlak').onclick = e => { if (e.target === e.currentTarget) sluitLoep(); };
+
+/* bewaren: alleen de pagina's op "weg" gaan uit het originele bestand */
+async function bewaarItem(it, verzamel){
+  const weg = [...it.weg].sort((a, b) => b - a);
+  if (!weg.length) return true;
+  if (weg.length >= it.aantal) { toast(`${it.naam}: je kunt niet alle pagina's weghalen.`); return false; }
+  const { bytes, op } = await leesBestand(it);
+  if (op !== it.op) {
+    toast(`${it.naam} is intussen veranderd. Bekijk hem opnieuw voordat je bewaart.`);
+    it.scan = null; scanItem(it).then(() => { if (ops.huidig === it) toonItem(it); });
+    return false;
+  }
+  const d = await PDFDocument.load(bytes, { ignoreEncryption: true, updateMetadata: false });
+  if (d.isEncrypted) { it.status = 'fout'; it.fout = 'Beveiligd: kan niet worden aangepast'; it.weg = new Set(); return false; }
+  // eerst bepalen wat blijft: pdf-lib onthoudt de paginalijst en werkt die bij removePage niet bij
+  const blijvend = new Set(d.getPages().filter((_, i) => !it.weg.has(i)).map(p => p.ref.tag));
+  for (const i of weg) d.removePage(i);
+  pruneRemoved(d, blijvend);
+  const uit = await d.save();
+  if (it.handle) {
+    const w = await it.handle.createWritable();
+    try { await w.write(uit); await w.close(); } catch (e) { try { await w.abort(); } catch {} throw e; }
+    const f = await it.handle.getFile(); it.op = f.lastModified; it.grootte = f.size;
+  } else {
+    if (verzamel) verzamel.push({ name: it.naam, data: uit }); else downloadBytes(uit, it.naam);
+    it.file = new File([uit], it.naam, { type: 'application/pdf', lastModified: Date.now() }); it.op = it.file.lastModified;
+  }
+  // de pagina's die blijven schuiven op; wat als leeg herkend was maar bleef, blijft zo gemarkeerd
+  const blijft = []; for (let i = 0; i < it.aantal; i++) if (!it.weg.has(i)) blijft.push(i);
+  it.leeg = new Set(blijft.flatMap((o, n) => it.leeg.has(o) ? [n] : []));
+  it.aantal = blijft.length; it.weggehaald += weg.length; it.weg = new Set();
+  return true;
+}
+function downloadBytes(bytes, naam){
+  const url = URL.createObjectURL(bytes instanceof Blob ? bytes : new Blob([bytes], { type: 'application/pdf' })), a = document.createElement('a');
+  a.href = url; a.download = naam; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+const bewaarFout = (it, err) => err && (err.name === 'NoModificationAllowedError' || err.name === 'InvalidStateError')
+  ? `${it.naam} kon niet worden bewaard. Staat hij nog open in een ander programma?`
+  : err && err.name === 'NotAllowedError' ? 'Geen toestemming om in deze map te schrijven.' : `${it.naam} kon niet worden bewaard.`;
+async function bewaarEnVolgende(){
+  const it = ops.huidig; if (!it || ops.bezig) return;
+  const n = it.status === 'klaar' ? it.weg.size : 0, volg = volgendItem(it);
+  if (!n && !volg) return;
+  if (n) {
+    ops.bezig = true; it.opslaan = true; rijBijwerken(it); balkRender(); opsTellingen('Bewaren…');
+    let ok = false;
+    try { ok = await bewaarItem(it); }
+    catch (err) { console.error(err); toast(bewaarFout(it, err)); }
+    finally { ops.bezig = false; it.opslaan = false; }
+    rijBijwerken(it); opsTellingen();
+    if (!ok) { balkRender(); if (it.status === 'fout') toonItem(it); return; }
+    toast(`${it.naam}: ${plural(n)} weggehaald.${volg ? '' : ' Dit was de laatste PDF.'}`);
+  }
+  toonItem(volg || it);
+}
+async function bewaarAlle(){
+  const lijst = ops.items.filter(it => it.weg.size && it.status === 'klaar');
+  if (!lijst.length || ops.bezig) return;
+  ops.bezig = true; balkRender();
+  const verzamel = ops.items.some(it => it.handle) ? null : [];
+  let goed = 0, pag = 0, mis = 0;
+  for (const it of lijst) {
+    opsTellingen(`Bewaren… ${goed + mis + 1} van ${lijst.length}`);
+    it.opslaan = true; rijBijwerken(it);
+    const k = it.weg.size;
+    try { if (await bewaarItem(it, verzamel)) { goed++; pag += k; } else mis++; }
+    catch (err) { console.error(err); mis++; }
+    it.opslaan = false; rijBijwerken(it);
+  }
+  ops.bezig = false;
+  if (verzamel && verzamel.length) downloadBytes(makeZip(verzamel), `${ops.mapNaam} opgeschoond.zip`);
+  toast(`${pdfWoord(goed)} bewaard, ${plural(pag)} weggehaald.${mis ? ` ${mis} niet gelukt.` : ''}`);
+  if (ops.huidig && lijst.includes(ops.huidig)) toonItem(ops.huidig); else balkRender();
+  opsTellingen();
+}
+$('#mapBewaar').onclick = bewaarEnVolgende;
+$('#mapAlles').onclick = bewaarAlle;
+$('#mapKies').onclick = kiesMap;
+$('#mapKiesAnder').onclick = kiesMap;
+$('#mapSluit').onclick = () => { if (!ops.bezig) mapDlg.close(); };
+$('#mapBtn').onclick = openOpschonen;
+$('#emptyMap').onclick = openOpschonen;
+
+/* toetsen in het venster */
+mapDlg.addEventListener('keydown', e => {
+  const mod = e.ctrlKey || e.metaKey;
+  if (mod && e.key.toLowerCase() === 's') { e.preventDefault(); if (!ops.loep) bewaarEnVolgende(); return; }
+  if (e.target.matches && e.target.matches('input, select, textarea')) return;
+  if (ops.loep) {
+    if (e.key === 'Escape') { e.preventDefault(); sluitLoep(); }   // alleen de vergroting dicht, niet het venster
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); loepStap(-1); }
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); loepStap(1); }
+    else if (e.key === ' ' || e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); wissel(ops.loep.i); }
+    return;
+  }
+  if (!mod && (e.key === '+' || e.key === '=')) { e.preventDefault(); maatStap(1); return; }
+  if (!mod && e.key === '-') { e.preventDefault(); maatStap(-1); return; }
+  const rij = e.target.closest && e.target.closest('.m-rij');
+  if (rij && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+    e.preventDefault();
+    const n = e.key === 'ArrowDown' ? rij.nextElementSibling : rij.previousElementSibling;
+    if (n) { n.focus(); n.click(); }
+    return;
+  }
+  const tegel = e.target.closest && e.target.closest('.m-tegel');
+  if (!tegel || !mapGrid.contains(tegel)) return;
+  const i = +tegel.dataset.i;
+  if (e.key === 'Enter') { e.preventDefault(); openLoep(i); return; }
+  if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); wissel(i); return; }
+  const top0 = ops.tegels[0].el.offsetTop;
+  let kol = ops.tegels.findIndex(t => t.el.offsetTop !== top0); if (kol <= 0) kol = ops.tegels.length;
+  const stap = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -kol, ArrowDown: kol }[e.key];
+  if (!stap) return;
+  e.preventDefault();
+  const t = ops.tegels[clamp(i + stap, 0, ops.tegels.length - 1)];
+  t.knop.focus({ preventScroll: true }); t.el.scrollIntoView({ block: 'nearest' });
+});
+
 /* ---------- saving ---------- */
 function winAnsiSafe(font, s){
   let out = '';
@@ -2928,7 +3509,7 @@ async function save({ asNew = false, onlySel = false } = {}){
   finally { unbusy(); updateChrome(); }
 }
 $('#saveBtn').onclick = () => save();
-window.addEventListener('beforeunload', e => { if (state.dirty && state.pages.length) { e.preventDefault(); e.returnValue = ''; } });
+window.addEventListener('beforeunload', e => { if ((state.dirty && state.pages.length) || openstaand().length) { e.preventDefault(); e.returnValue = ''; } });
 
 /* ---------- chrome ---------- */
 function updateEmpty(){
@@ -3004,14 +3585,14 @@ $('#addInput').addEventListener('change', e => { const f = e.target.files; if (f
 /* drag & drop files */
 const hasFiles = e => e.dataTransfer && [...e.dataTransfer.types].includes('Files');
 let dragDepth = 0;
-window.addEventListener('dragenter', e => { if (!hasFiles(e)) return; e.preventDefault(); dragDepth++; if (bulkDlg.open) $('#bulkDrop').classList.add('over'); else viewer.classList.add('dropping'); });
+window.addEventListener('dragenter', e => { if (!hasFiles(e) || mapDlg.open) return; e.preventDefault(); dragDepth++; if (bulkDlg.open) $('#bulkDrop').classList.add('over'); else viewer.classList.add('dropping'); });
 window.addEventListener('dragover', e => { if (!hasFiles(e)) return; e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; });
 window.addEventListener('dragleave', e => { if (!hasFiles(e)) return; dragDepth = Math.max(0, dragDepth - 1); if (!dragDepth) { viewer.classList.remove('dropping'); $('#bulkDrop').classList.remove('over'); } });
-window.addEventListener('drop', e => { if (!hasFiles(e)) return; e.preventDefault(); dragDepth = 0; viewer.classList.remove('dropping'); $('#bulkDrop').classList.remove('over'); if (bulkDlg.open) { if (bulk.phase !== 'working') bulkAdd(e.dataTransfer.files); return; } openFiles(e.dataTransfer.files); });
+window.addEventListener('drop', e => { if (!hasFiles(e)) return; e.preventDefault(); dragDepth = 0; viewer.classList.remove('dropping'); $('#bulkDrop').classList.remove('over'); if (mapDlg.open) return; if (bulkDlg.open) { if (bulk.phase !== 'working') bulkAdd(e.dataTransfer.files); return; } openFiles(e.dataTransfer.files); });
 
 /* keyboard */
 document.addEventListener('keydown', e => {
-  if (sigDlg.open || wmDlg.open || bulkDlg.open || fotoDlg.open || $('#scaleDlg').open) return;
+  if (sigDlg.open || wmDlg.open || bulkDlg.open || fotoDlg.open || mapDlg.open || $('#scaleDlg').open) return;
   const typing = e.target.matches && e.target.matches('input, textarea, select');
   const mod = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
   if (mod && k === 's') { e.preventDefault(); if (state.pages.length) save({ asNew: e.shiftKey }); return; }
@@ -3020,6 +3601,7 @@ document.addEventListener('keydown', e => {
   if (menuEl && e.key === 'Escape') { hideMenu(); return; }
   if (mod && k === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
   if (mod && k === 'y') { e.preventDefault(); redo(); return; }
+  if (!mod && !e.altKey && k === 'f') { openOpschonen(); return; }
   if (!state.pages.length) return;
   if (!mod && !e.altKey && k === 'g') { setView(state.view === 'grid' ? 'pages' : 'grid'); return; }
   if (!mod && !e.altKey && k === 'w') { openWm(); return; }
@@ -3079,6 +3661,7 @@ document.addEventListener('keydown', e => {
 setGallerySize(1);
 setTool('select');
 updateChrome();
+if (location.hash === '#map') openOpschonen();   // index.html#map opent meteen Map opschonen
 })();
 
 </script>

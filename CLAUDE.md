@@ -8,6 +8,7 @@ Wat de app kan:
 - **Aantekeningen:** markeren, tekenen, tekstvakken, notities en handtekeningen.
 - **Opmeten:** lengte en oppervlakte op schaal.
 - **Watermerken:** op één document, of in bulk op tientallen PDF's tegelijk.
+- **Map opschonen:** een map kiezen, alle PDF's erin langslopen, lege pagina's (automatisch herkend) en andere pagina's weghalen en de bestanden in de map vervangen.
 
 ## Samenwerken met de eigenaar
 
@@ -64,6 +65,7 @@ Het bestand is groot. Lees het niet in één keer. Zoek de sectiekoppen met Grep
 | signatures | handtekeningvenster (tekenen / typen / afbeelding) |
 | scale | schaalverhouding-venster en `applyScale()` |
 | watermark … | gedeeld instellingenformulier, watermerk op het open document, bulk-watermerk, ZIP-schrijver |
+| map opschonen | venster `#mapDlg`: map kiezen, `isLeeg()`, lijst en paginategels, vergroting, `bewaarItem()` / `bewaarAlle()` |
 | saving | `buildPdf()`, `assemblePages()`, `pruneRemoved()`, `dupPage()`, `drawAnnotsPdf()`, `save()` |
 | chrome, keyboard | knoppen in- en uitschakelen, titel, slepen en neerzetten, sneltoetsen |
 
@@ -90,6 +92,10 @@ Het bestand is groot. Lees het niet in één keer. Zoek de sectiekoppen met Grep
   - Mislukt dit, dan valt de app terug op `assemblePagesFresh`.
   - Daarna tekenen `drawWatermarkPdf` en `drawAnnotsPdf` het watermerk en de aantekeningen per pagina als vectoren. Notities worden echte PDF-notities (`/Text`-annotaties).
 - **Meten:** `page.scale = { f }`, waarbij `f` het aantal meters per PDF-punt is. Bij een schaalverhouding staat er ook `ratio` in, bij kalibratie `cal: true`. `PT_M` is het aantal meters per punt op papier.
+- **Map opschonen:** een los venster (`#mapDlg`, status in `ops`) dat niets met `state` deelt. `showDirectoryPicker({ mode: 'readwrite' })` levert de PDF's direct in de map (geen submappen); zonder die functie (Firefox) een map-invoerveld en bewaren als download/ZIP.
+  - Per PDF: `{ naam, handle, status, aantal, leeg: Set, weg: Set, weggehaald }` (paginanummers vanaf 0). Alle PDF's worden op de achtergrond bekeken (`scanAlles`); `isLeeg()` tekent elke pagina klein en telt pixels die duidelijk donkerder zijn dan het papier, zonder de buitenste 8% (schaduw, perforatie, paginanummer). Drempel 0,03%: een los woord als "Bijlage A" telt als inhoud. Lege pagina's staan meteen op "weg".
+  - Bewaren (`bewaarItem`): originele bytes opnieuw lezen (gewijzigd sinds het bekijken? dan niet bewaren), `removePage` + `pruneRemoved`, en via `createWritable` het bestand in de map vervangen. Niet alle pagina's mogen weg.
+  - Openen: knop in de kopbalk, link op het startscherm, sneltoets F, of `index.html#map`. In het venster: klik = weg/terug, Enter = vergroot, Ctrl S = bewaar en volgende, Esc sluit eerst de vergroting.
 - **Watermerk:** `{ text, color, strength, pos: 'diagonal' | 'corner' }`. Het scherm gebruikt `drawWatermark` en de PDF `drawWatermarkPdf`; die twee moeten precies hetzelfde resultaat geven. Het bulk-watermerk laadt elk bestand, tekent en bewaart een kopie; originelen blijven onaangeroerd.
 
 ## Valkuilen
@@ -101,6 +107,9 @@ Het bestand is groot. Lees het niet in één keer. Zoek de sectiekoppen met Grep
 - **Layout:** `.app` heeft de gridkolom `minmax(0, 1fr)` nodig en `.main` heeft `min-width: 0` nodig. Anders wordt het venster breder bij ver inzoomen in plaats van horizontaal te scrollen.
 - **Smal scherm (≤ 640 px):** het logo verdwijnt en de knoppen worden compacter, anders schuiven ze over elkaar.
 - **Toetsenbord:** de sneltoetsen negeren toetsen zolang er een `<dialog>` open is. Voeg een nieuw venster toe aan die controle bovenin de keyboard-handler.
+- **pdf-lib `removePage`** werkt de lijst van `getPages()` niet bij (die wordt onthouden). Bepaal welke pagina's blijven vóór je verwijdert, anders ruimt `pruneRemoved` niets op.
+- **pdf.js-werker:** alle documenten delen één werker. Een nieuw document openen terwijl een ander nog wordt gesloten (`destroy()`) mislukt. In Map opschonen gaat dat via `openPdf()` / `sluitPdf()`, die op elkaar wachten.
+- **Meldingen in een venster:** een `<dialog>` ligt boven alles, ook boven `#toast`. Map opschonen verhuist `#toast` daarom zolang het open is naar het venster.
 - **Opslaan:** `showSaveFilePicker` (Edge/Chrome) bewaart daarna met Ctrl+S in hetzelfde bestand. Zonder die functie valt de app terug op een download.
 
 ## Sneltoetsen (ter referentie)
@@ -116,6 +125,7 @@ Het bestand is groot. Lees het niet in één keer. Zoek de sectiekoppen met Grep
 - **Watermerk en weergave:**
   - W: watermerk
   - B: bulk-watermerk
+  - F: map opschonen
   - G: galerij
 - **Bestand en bewerken:**
   - Ctrl+O: open (PDF of foto)
